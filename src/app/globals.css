@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* You can optionally map standard tailwind colors to these variables here, 
+     but we will use the vars directly per your spec. */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Dusty Lavender */
+    --color-dusty-lavender-50: #f2f0f4;
+    --color-dusty-lavender-100: #e5e1ea;
+    --color-dusty-lavender-200: #cbc4d4;
+    --color-dusty-lavender-300: #b0a6bf;
+    --color-dusty-lavender-400: #9689a9;
+    --color-dusty-lavender-500: #7c6b94;
+    --color-dusty-lavender-600: #635676;
+    --color-dusty-lavender-700: #4a4059;
+    --color-dusty-lavender-800: #322b3b;
+    --color-dusty-lavender-900: #19151e;
+    --color-dusty-lavender-950: #110f15;
+
+    /* Vintage Grape */
+    --color-vintage-grape-50: #f2f1f4;
+    --color-vintage-grape-100: #e4e3e8;
+    --color-vintage-grape-200: #cac6d2;
+    --color-vintage-grape-300: #afaabb;
+    --color-vintage-grape-400: #958ea4;
+    --color-vintage-grape-500: #7a718e;
+    --color-vintage-grape-600: #625b71;
+    --color-vintage-grape-700: #494455;
+    --color-vintage-grape-800: #312d39;
+    --color-vintage-grape-900: #18171c;
+    --color-vintage-grape-950: #111014;
+
+    /* Slate Grey */
+    --color-slate-grey-50: #f0f3f4;
+    --color-slate-grey-100: #e2e7e9;
+    --color-slate-grey-200: #c4cfd4;
+    --color-slate-grey-300: #a7b7be;
+    --color-slate-grey-400: #8a9fa8;
+    --color-slate-grey-500: #6c8793;
+    --color-slate-grey-600: #576c75;
+    --color-slate-grey-700: #415158;
+    --color-slate-grey-800: #2b363b;
+    --color-slate-grey-900: #161b1d;
+    --color-slate-grey-950: #0f1315;
+
+    /* Muted Teal */
+    --color-muted-teal-50: #eff6f2;
+    --color-muted-teal-100: #deede6;
+    --color-muted-teal-200: #bedacd;
+    --color-muted-teal-300: #9dc8b4;
+    --color-muted-teal-400: #7cb69b;
+    --color-muted-teal-500: #5ca382;
+    --color-muted-teal-600: #498368;
+    --color-muted-teal-700: #37624e;
+    --color-muted-teal-800: #254134;
+    --color-muted-teal-900: #12211a;
+    --color-muted-teal-950: #0d1712;
+
+    /* Honeydew */
+    --color-honeydew-50: #ecf8f1;
+    --color-honeydew-100: #daf1e4;
+    --color-honeydew-200: #b5e3c8;
+    --color-honeydew-300: #8fd6ad;
+    --color-honeydew-400: #6ac891;
+    --color-honeydew-500: #45ba76;
+    --color-honeydew-600: #37955e;
+    --color-honeydew-700: #297047;
+    --color-honeydew-800: #1c4a2f;
+    --color-honeydew-900: #0e2518;
+    --color-honeydew-950: #0a1a10;
+
+    /* Brown Red */
+    --color-brown-red-50: #faeaeb;
+    --color-brown-red-100: #f5d6d8;
+    --color-brown-red-200: #ecacb1;
+    --color-brown-red-300: #e28389;
+    --color-brown-red-400: #d85a62;
+    --color-brown-red-500: #cf303b;
+    --color-brown-red-600: #a5272f;
+    --color-brown-red-700: #7c1d23;
+    --color-brown-red-800: #531318;
+    --color-brown-red-900: #290a0c;
+    --color-brown-red-950: #1d0708;
+  }
+
+  body {
+    background-color: var(--color-dusty-lavender-950);
+    color: var(--color-dusty-lavender-50);
+    font-size: 15px;
+    line-height: 1.7;
+    @apply antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-dm-sans);
+    line-height: 1.2;
+  }
+
+  code, pre {
+    font-family: var(--font-jetbrains-mono);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .transition-ui {
+    transition-property: color, background-color, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
 }
